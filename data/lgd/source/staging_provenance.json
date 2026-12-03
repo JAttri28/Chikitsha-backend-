@@ -1,0 +1,258 @@
+{
+  "source_type": "secondary_public_mirror_not_official",
+  "source_name": "ramSeraph/opendata LGD mirror",
+  "source_site": "https://ramseraph.github.io/opendata/lgd/",
+  "repository": "https://github.com/ramSeraph/opendata",
+  "repository_owner": "ramSeraph",
+  "latest_repository_commit_used_by_mirror": "30dbb16cb1eb7ef1342908a0096bb2ddfbe12d4a",
+  "repository_latest_commit_at_inspection": "2026-11-06T17:34:07Z",
+  "collection_date": "2026-11-27",
+  "downloaded_at_utc": "2026-11-27T13:41:09.963577+00:00",
+  "source_metadata_url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/metadata.json",
+  "source_metadata_file": {
+    "filename": "mirror_metadata.json",
+    "sha256": "c58b1e5b759cd99c8cf02c225dc85327146f4932545571febea3a8cbacf3457f"
+  },
+  "source_list_file": {
+    "filename": "mirror_listing_files.csv",
+    "sha256": "8d2fd113e68f85868260d9996c8c576bfbe4ad7c5f0ccdacbf9293152eaae8b3"
+  },
+  "upstream_collection_method_warning": "The repository README states its scraper uses Tesseract to solve LGD CAPTCHAs. This task did not run that scraper or solve any CAPTCHA; files were fetched as already-published public GitHub release assets. Treat this as a secondary candidate only.",
+  "ogd_catalog_observation": {
+    "url": "https://www.data.gov.in/catalog/local-government-directory-lgd",
+    "http_status": 200,
+    "resource_listing": "No Result Found",
+    "zip_download_enabled": false,
+    "catalog_api_enabled": false,
+    "api_directory_notice": "The OGD APIs page says this is a sandbox for testing/demonstration and content may be incomplete or inaccurate."
+  },
+  "normalization": {
+    "canonical_fields": "lgd_code, parent code where applicable, name, status",
+    "status_value": "UNKNOWN_NOT_PROVIDED",
+    "status_note": "This sentinel is intentionally rejected by the existing importer. LGD State/District/Sub-District exports do not include an active flag in this mirror schema; Village Status values describe Inhabitant/Un-Inhabitant/Forest, not administrative active/inactive. Original village status/category are retained in extra columns. Do not import until status semantics are reviewed.",
+    "village_extra_columns": [
+      "source_village_status",
+      "source_village_category"
+    ]
+  },
+  "records": {
+    "states": {
+      "observed_on": "2026-11-27",
+      "uploaded_at_utc": "2026-11-27T07:32:00Z",
+      "source_rows": 36,
+      "distinct_lgd_codes": 36,
+      "source_headers": [
+        "S.No.",
+        "State Code",
+        "State Version",
+        "State Name (In English)",
+        "State Name (In Local)",
+        "Census 2001 Code",
+        "Census 2011 Code",
+        "State or UT"
+      ],
+      "source_archive": {
+        "filename": "states.27Nov2026.csv.7z",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-latest/states.27Nov2026.csv.7z",
+        "size_bytes": 1074,
+        "sha256": "6ce5db4047f5f7b0f22dad0725428666f2d819b97d3ff42a8f3934121556c23a",
+        "publisher_sha256": "6ce5db4047f5f7b0f22dad0725428666f2d819b97d3ff42a8f3934121556c23a",
+        "csv_member": "states.27Nov2026.csv",
+        "decompressed_csv_sha256_from_mirror_manifest": "17c44a8e083f767f729887efe42388dd9aebfbca7152a0dc33eee7ac1aa0ddaa"
+      },
+      "mirror_parquet": {
+        "filename": "states.2026-11-27.5817b96ed353307b.parquet",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/states.2026-11-27.5817b96ed353307b.parquet",
+        "size_bytes": 2495,
+        "sha256": "3a760944dab3b3ff8f22daf8c2e0ee40812bb75e3120daa12d00b9935d3567fa",
+        "publisher_sha256": "3a760944dab3b3ff8f22daf8c2e0ee40812bb75e3120daa12d00b9935d3567fa"
+      },
+      "mirror_manifest": {
+        "filename": "states.2026-11-27.5817b96ed353307b.json",
+        "sha256": "a4209a33e082d2481d2ce35f01f639ec23b92496e87e292c765ec65c38e4d8c4",
+        "publisher_sha256": "a4209a33e082d2481d2ce35f01f639ec23b92496e87e292c765ec65c38e4d8c4"
+      },
+      "normalized_csv": {
+        "filename": "states.csv",
+        "size_bytes": 1296,
+        "sha256": "61ca1e61f48a1d971eae542ebfcba05d8639427a9bbc145191adb78b534a765a"
+      }
+    },
+    "districts": {
+      "observed_on": "2026-11-27",
+      "uploaded_at_utc": "2026-11-27T07:30:46Z",
+      "source_rows": 790,
+      "distinct_lgd_codes": 790,
+      "source_headers": [
+        "S.No.",
+        "State Code",
+        "State Name (In English)",
+        "District Code",
+        "District Name(In English)",
+        "Census 2001 Code",
+        "Census 2011 Code"
+      ],
+      "source_archive": {
+        "filename": "districts.27Nov2026.csv.7z",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-latest/districts.27Nov2026.csv.7z",
+        "size_bytes": 8780,
+        "sha256": "6d5e845abf939f3f51890ca7f0596fdb5e2d1b82941ed5358acbbc2ce4107332",
+        "publisher_sha256": "6d5e845abf939f3f51890ca7f0596fdb5e2d1b82941ed5358acbbc2ce4107332",
+        "csv_member": "districts.27Nov2026.csv",
+        "decompressed_csv_sha256_from_mirror_manifest": "08ac67303317c0cd9b84becefadebca73209eefbf6f7e87a9876daff5dcb5f10"
+      },
+      "mirror_parquet": {
+        "filename": "districts.2026-11-27.3871c061587ec2bd.parquet",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/districts.2026-11-27.3871c061587ec2bd.parquet",
+        "size_bytes": 10426,
+        "sha256": "8edd1bf95e5bfeec468c23075cc60360cab2b55d955a60e2e330462cfe84b97f",
+        "publisher_sha256": "8edd1bf95e5bfeec468c23075cc60360cab2b55d955a60e2e330462cfe84b97f"
+      },
+      "mirror_manifest": {
+        "filename": "districts.2026-11-27.3871c061587ec2bd.json",
+        "sha256": "6d6fd61040afc77b61e00aa65d1efdf30d5fa88f39cf7e3dbed142db76018d18",
+        "publisher_sha256": "6d6fd61040afc77b61e00aa65d1efdf30d5fa88f39cf7e3dbed142db76018d18"
+      },
+      "normalized_csv": {
+        "filename": "districts.csv",
+        "size_bytes": 29613,
+        "sha256": "99759f37119d132ce45a9894685e111c881fda9badff0b0c82fbd28f1023dc6c"
+      }
+    },
+    "subdistricts": {
+      "observed_on": "2026-11-27",
+      "uploaded_at_utc": "2026-11-27T07:31:03Z",
+      "source_rows": 7112,
+      "distinct_lgd_codes": 7112,
+      "source_headers": [
+        "S.No.",
+        "State Code",
+        "State Name",
+        "District Code",
+        "District Name",
+        "Sub-district Code",
+        "Sub-district Version",
+        "Sub-district Name",
+        "Census 2001 Code",
+        "Census 2011 Code"
+      ],
+      "source_archive": {
+        "filename": "subdistricts.27Nov2026.csv.7z",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-latest/subdistricts.27Nov2026.csv.7z",
+        "size_bytes": 90417,
+        "sha256": "13a5168fdddcfbd37670bb8f5262706b2edc826e661cbf27009bda6e5be5fd65",
+        "publisher_sha256": "13a5168fdddcfbd37670bb8f5262706b2edc826e661cbf27009bda6e5be5fd65",
+        "csv_member": "subdistricts.27Nov2026.csv",
+        "decompressed_csv_sha256_from_mirror_manifest": "9aeff4ccf7d1496021e69022f2a4300d8edf2c587cf6907b54b739e9e0d58870"
+      },
+      "mirror_parquet": {
+        "filename": "subdistricts.2026-11-27.98dd5b67664f69d3.parquet",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/subdistricts.2026-11-27.98dd5b67664f69d3.parquet",
+        "size_bytes": 85258,
+        "sha256": "d692839dd07c6bd3cf57b0841d72de9720ab438b37e41694503d107484668137",
+        "publisher_sha256": "d692839dd07c6bd3cf57b0841d72de9720ab438b37e41694503d107484668137"
+      },
+      "mirror_manifest": {
+        "filename": "subdistricts.2026-11-27.98dd5b67664f69d3.json",
+        "sha256": "2e49aa8446c91f83fe8a04282b66b1517e8a773cf53d6171b4c8caf353f2d794",
+        "publisher_sha256": "2e49aa8446c91f83fe8a04282b66b1517e8a773cf53d6171b4c8caf353f2d794"
+      },
+      "normalized_csv": {
+        "filename": "subdistricts.csv",
+        "size_bytes": 280093,
+        "sha256": "8e7a13b2964ddbdcda869d642ad26419a9178e7795e58c8e0a5410a1bb2c9c42"
+      }
+    },
+    "villages": {
+      "observed_on": "2026-11-27",
+      "uploaded_at_utc": "2026-11-27T07:37:56Z",
+      "source_rows": 677748,
+      "distinct_lgd_codes": 677748,
+      "source_headers": [
+        "S.No.",
+        "District Code",
+        "District Name (In English)",
+        "Sub-District Code",
+        "Sub-District Name (In English)",
+        "Village Code",
+        "Village Version",
+        "Village Name (In English)",
+        "Village Name (In Local)",
+        "Village Category",
+        "Village Status",
+        "Census 2001 Code",
+        "Census 2011 Code",
+        "Remark",
+        "State Code",
+        "State Name(In English)"
+      ],
+      "source_archive": {
+        "filename": "villages.27Nov2026.csv.7z",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-latest/villages.27Nov2026.csv.7z",
+        "size_bytes": 9347266,
+        "sha256": "0a4318812136787f6d1e49f761a335401cdbce361876d108523f25ac774fcc2f",
+        "publisher_sha256": "0a4318812136787f6d1e49f761a335401cdbce361876d108523f25ac774fcc2f",
+        "csv_member": "villages.27Nov2026.csv",
+        "decompressed_csv_sha256_from_mirror_manifest": "95af49b6a224d36a062fb49713a05dc09dc88c38c4bc1fb32d8f6b0d05ddccc1"
+      },
+      "mirror_parquet": {
+        "filename": "villages.2026-11-27.a60ef5f01939f8b5.parquet",
+        "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/villages.2026-11-27.a60ef5f01939f8b5.parquet",
+        "size_bytes": 7992896,
+        "sha256": "5ac500eeb2c75b61218bf9400d6a7d8dbc54ed137d7884dbee27847db4514e8d",
+        "publisher_sha256": "5ac500eeb2c75b61218bf9400d6a7d8dbc54ed137d7884dbee27847db4514e8d"
+      },
+      "mirror_manifest": {
+        "filename": "villages.2026-11-27.a60ef5f01939f8b5.json",
+        "sha256": "5db1057c484dace90150f073a95ec5d8d8029e3b7c748160a5ce77a6ad166ff0",
+        "publisher_sha256": "5db1057c484dace90150f073a95ec5d8d8029e3b7c748160a5ce77a6ad166ff0"
+      },
+      "normalized_csv": {
+        "filename": "villages.csv",
+        "size_bytes": 41294409,
+        "sha256": "cb5a96cca72626fb65395553e6a12890eb4a148610092a29222eb35e84ba2eb3"
+      }
+    }
+  },
+  "validation_summary": {
+    "duplicate_or_missing_lgd_codes": 0,
+    "missing_names": 0,
+    "district_state_orphans": 0,
+    "subdistrict_district_orphans": 0,
+    "subdistrict_state_parent_mismatches": 0,
+    "village_subdistrict_orphans": 0,
+    "village_district_parent_mismatches": 0,
+    "village_state_parent_mismatches": 0,
+    "parent_name_mismatches": 0,
+    "rajasthan": {
+      "state_lgd_code": "8",
+      "districts": 41,
+      "subdistricts": 425,
+      "village_rows": 52597,
+      "hierarchy_errors": 0
+    },
+    "note": "Counts validate this mirror snapshot only and do not establish completeness against the later LGD dashboard update."
+  },
+  "dataset_version": "ramSeraph/opendata LGD daily snapshot 2026-11-27; converter commit 30dbb16cb1eb7ef1342908a0096bb2ddfbe12d4a",
+  "repository_latest_commit_signature_verified": false,
+  "official_ogd_api_check": {
+    "api_directory_url": "https://www.data.gov.in/apis",
+    "api_directory_http_status": 200,
+    "api_directory_result": "0 APIs listed",
+    "catalog_detail_http_status": 200,
+    "catalog_resource_ids_for_required_lgd_entities": null,
+    "catalog_api_detail_link_disabled": true,
+    "zip_download_link_disabled": true,
+    "api_root_probe_url": "https://api.data.gov.in/",
+    "api_root_probe_http_status": 404,
+    "registration_note": "No resource-level API or API key requirement could be inspected because OGD lists no APIs/resources for this catalog. The API directory generally states API access uses a key and the portal offers Login/Register; no account or key was requested."
+  },
+  "dashboard_comparison": {
+    "official_lgd_dashboard_village_count": 677758,
+    "official_dashboard_last_updated_ist": "2026-11-27 16:01",
+    "mirror_village_asset_uploaded_at_utc": "2026-11-27T07:37:56Z",
+    "mirror_village_count": 677748,
+    "difference_rows": 10,
+    "assessment": "Mirror snapshot predates the later same-day dashboard update and is not confirmed complete/latest."
+  }
+}
