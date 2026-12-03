@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     TWILIO_AUTH_TOKEN: SecretStr | None = None
     TWILIO_FROM_NUMBER: str | None = None
     STORAGE_PROVIDER: Literal["local", "azure_blob"] = "azure_blob"
+    DEMO_ALLOW_LOCAL_STORAGE_IN_PRODUCTION: bool = False
     AZURE_STORAGE_ACCOUNT_URL: str | None = None
     AZURE_STORAGE_ACCOUNT_KEY: SecretStr | None = None
     AZURE_STORAGE_CONTAINER: str = "medical-reports"
@@ -96,8 +97,15 @@ class Settings(BaseSettings):
             raise ValueError(
                 "Development token delivery requires ENABLE_DEV_TOKEN_EXPOSURE=true"
             )
-        if self.STORAGE_PROVIDER == "local" and self.APP_ENV not in {"development", "test"}:
-            raise ValueError("Local medical-report storage is permitted only in development or test environments")
+        if (
+            self.STORAGE_PROVIDER == "local"
+            and self.APP_ENV in {"staging", "production"}
+            and not self.DEMO_ALLOW_LOCAL_STORAGE_IN_PRODUCTION
+        ):
+            raise ValueError(
+                "Local medical-report storage in staging or production requires "
+                "DEMO_ALLOW_LOCAL_STORAGE_IN_PRODUCTION=true"
+            )
         return self
 
     @property

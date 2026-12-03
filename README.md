@@ -119,6 +119,25 @@ Configure database, JWT, delivery, and provider credentials through the
 deployment environment or a protected `.env` file. Production traffic must use
 HTTPS at the application or its trusted reverse proxy.
 
+### Temporary Railway demo without Azure Blob Storage
+
+For a short-lived demonstration using synthetic data only, configure the
+backend service variables as follows:
+
+```env
+APP_ENV=production
+STORAGE_PROVIDER=local
+DEMO_ALLOW_LOCAL_STORAGE_IN_PRODUCTION=true
+MEDIA_ROOT=/app/storage/reports
+```
+
+This explicit override is disabled by default. Local report files are stored
+on the application container's filesystem: they can be lost when Railway
+replaces the container, and they are not shared across replicas. Do not use
+this mode for real patient reports or other production data. For durable,
+multi-replica report storage, configure Azure Blob Storage and leave the
+override disabled.
+
 For the local Compose deployment, run these commands from `Backend` and keep
 the explicit project name so this application does not connect to another
 Compose project:
