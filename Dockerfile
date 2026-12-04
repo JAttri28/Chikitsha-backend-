@@ -15,12 +15,15 @@ COPY bootstrap_admin.py .
 COPY rotate_admin_activation.py .
 COPY import_lgd_dataset.py .
 COPY alembic.ini .
+COPY container_entrypoint.py .
 
 RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /app/storage/reports \
     && chown -R appuser:appuser /app
 
 USER appuser
+
+ENTRYPOINT ["python", "/app/container_entrypoint.py"]
 
 EXPOSE 8000
 

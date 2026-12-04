@@ -119,7 +119,47 @@ Configure database, JWT, delivery, and provider credentials through the
 deployment environment or a protected `.env` file. Production traffic must use
 HTTPS at the application or its trusted reverse proxy.
 
-### Temporary Railway demo without Azure Blob Storage
+### Deploy the API to Railway
+
+1. Create a Railway project from this GitHub repository and deploy the backend
+   service from the repository root. Railway uses the included `Dockerfile` and
+   [`railway.json`](./railway.json).
+2. Add Railway PostgreSQL and Redis services. In the backend service, set
+   `DATABASE_URL` to `${{Postgres.DATABASE_URL}}` and `REDIS_URL` to
+   `${{Redis.REDIS_URL}}`. Replace `Postgres` and `Redis` with the exact service
+   names if you named them differently.
+3. Set these backend service variables:
+
+   ```env
+   APP_ENV=production
+   JWT_SECRET_KEY=<a unique, randomly generated secret>
+   TOKEN_DELIVERY_MODE=provider
+   ENABLE_DEV_TOKEN_EXPOSURE=false
+   CORS_ALLOWED_ORIGINS=https://<your-frontend-domain>
+   ```
+
+   Store secrets using Railway's variable UI; do not commit them to the
+   repository. Set up a verified SMS or email provider before relying on
+   account activation, password recovery, or notifications.
+4. For report storage without Azure credentials, follow the local-storage
+   setup below before deploying. It requires a Railway volume.
+5. Deploy. The Railway config runs `alembic upgrade head` as a pre-deploy
+   command and checks `/ready`, which requires both PostgreSQL and Redis to be
+   reachable. Do not also run migrations from the API start command.
+6. After the first successful deployment, create the initial Admin from an
+   interactive Railway Shell with `python /app/bootstrap_admin.py`. Deliver
+   the one-time activation token through a protected channel; do not put it in
+   deployment logs.
+
+The API container can run without the optional Celery services, but appointment
+reminders and scheduled follow-up notifications require separate Railway
+services using this repository: run
+`celery -A app.worker.celery_app:celery_app worker --loglevel=INFO` for a worker
+and `celery -A app.worker.celery_app:celery_app beat --loglevel=INFO` for the
+scheduler. Configure the same database and Redis variables on both services.
+Configure an SMS/email provider if those tasks must send messages.
+
+### Local report storage on Railway (demo use)
 
 For a short-lived demonstration using synthetic data only, configure the
 backend service variables as follows:
@@ -129,14 +169,18 @@ APP_ENV=production
 STORAGE_PROVIDER=local
 DEMO_ALLOW_LOCAL_STORAGE_IN_PRODUCTION=true
 MEDIA_ROOT=/app/storage/reports
+RAILWAY_RUN_UID=0
 ```
 
-This explicit override is disabled by default. Local report files are stored
-on the application container's filesystem: they can be lost when Railway
-replaces the container, and they are not shared across replicas. Do not use
-this mode for real patient reports or other production data. For durable,
-multi-replica report storage, configure Azure Blob Storage and leave the
-override disabled.
+This explicit override is disabled by default. Create a Railway volume
+attached to the backend service and mount it at `/app/storage/reports` before
+deploying. `RAILWAY_RUN_UID=0` lets the container entrypoint set the mounted
+directory's ownership, then it drops privileges and runs the API as `appuser`.
+The volume persists across deployments but is attached to one service and is
+not shared across replicas. Without the volume, report files can be lost when
+Railway replaces the container. Do not use this mode for real patient reports
+or other production data; use Azure Blob Storage or another durable,
+multi-replica object store instead.
 
 For the local Compose deployment, run these commands from `Backend` and keep
 the explicit project name so this application does not connect to another
